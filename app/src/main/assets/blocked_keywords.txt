@@ -1,0 +1,174 @@
+# ==========================================
+# 1. منصات ومواقع شهيرة (English Domains/Brands)
+# ==========================================
+pornhub
+xvideos
+xnxx
+xhamster
+redtube
+youporn
+tube8
+spankbang
+eporner
+brazzers
+bangbros
+naughtyamerica
+onlyfans
+chaturbate
+stripchat
+bongacams
+livejasmin
+cam4
+myfreecams
+rule34
+nhentai
+hanime
+hentaihaven
+e-hentai
+fakku
+erome
+motherless
+beeg
+tnaflix
+drtuber
+txxx
+hqporner
+javhd
+javmost
+missav
+fapello
+coomer
+kemono
+sexarab
+arabsex
+aflamsex
+sexsaoy
+al-sxe
+
+# ==========================================
+# 2. مصطلحات إنجليزية صريحة (Exact Word Boundary)
+# ==========================================
+porn
+porno
+pornography
+hentai
+nsfw
+camgirl
+camwhore
+milf
+bdsm
+bukkake
+gangbang
+creampie
+blowjob
+handjob
+footjob
+titjob
+deepthroat
+threesome
+foursome
+orgy
+masturbation
+dildo
+vibrator
+fleshlight
+stripper
+striptease
+upskirt
+voyeur
+erotica
+fap
+fapping
+xxx
+
+# ==========================================
+# 3. عبارات إنجليزية مركّبة (تجنب الكلمات المفردة مثل sex أو nude وحدها)
+# ==========================================
+sex video
+sex videos
+sex tape
+sex tube
+free sex
+live sex
+hot sex
+arab sex
+egyptian sex
+sex cam
+sex chat
+nude pics
+nude girls
+nude leaked
+leaked nudes
+naked girls
+naked women
+adult video
+adult videos
+adult site
+adult chat
+erotic video
+hardcore video
+softcore video
+18+ video
+girls undressing
+
+# ==========================================
+# 4. كلمات عربية صريحة (بعد التوحيد: بدون همزات و ة -> ه)
+# ==========================================
+سكس
+بورن
+بورنو
+اباحي
+اباحيه
+اباحيات
+هنتاي
+نيك
+سحاق
+لواط
+ممحونه
+شرموطه
+قحبه
+دياثه
+متناكه
+زبري
+كسمها
+
+# ==========================================
+# 5. عبارات عربية مركّبة (لتجنب حظر كلمات عادية مثل ساخن أو عاري أو كبار)
+# ==========================================
+افلام سكس
+مقاطع سكس
+فيديو سكس
+فيديوهات سكس
+سكس عربي
+سكس مصري
+سكس خليجي
+سكس اجنبي
+سكس مترجم
+سكس محارم
+سكس مراهقات
+مواقع اباحيه
+افلام اباحيه
+مقاطع اباحيه
+فيديوهات اباحيه
+افلام بورنو
+مقاطع للكبار
+افلام للكبار فقط
+للكبار فقط +18
+بنات عاريه
+صور عاريه
+فيديو عاري
+رقص عاري
+رقص ساخن
+رقص منزلي ساخن
+بنات بدون ملابس
+صور مثيره للكبار
+دردشه جنسيه
+شات جنسي
+قصص جنسيه
+قصص سكس
+فضائح جنسيه
+فضيحه جنسيه
+علاقه حميمه فيديو
+اوضاع جماع صور
+جنس مباشر
+كاميرا جنسيه

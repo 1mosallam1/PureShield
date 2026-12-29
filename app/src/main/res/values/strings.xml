@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PureShield</string>
+    <string name="onboarding_title">Protection Setup</string>
+    <string name="onboarding_subtitle">Complete these 5 steps to enable device-level blocking and recovery protection. 100% offline with zero telemetry.</string>
+    <string name="onboarding_progress">Step %1$d of %2$d completed</string>
+    <string name="onboarding_continue">Continue to Dashboard</string>
+    <string name="onboarding_skip_for_now">Skip for now</string>
+    <string name="onboarding_refresh">Refresh Status</string>
+    <string name="status_granted">Active</string>
+    <string name="status_pending">Required</string>
+    <string name="btn_grant">Enable</string>
+    <string name="btn_open_vpn_settings">Open VPN Settings</string>
+
+    <string name="perm_vpn_title">1. Local VPN &amp; DNS Filter</string>
+    <string name="perm_vpn_desc">Filters DNS requests locally (UDP 53) using family-safe DNS (1.1.1.3 / CleanBrowsing) and your offline blocklist.</string>
+    <string name="perm_vpn_tip">After enabling, open Android VPN Settings and turn on “Always-on VPN” and “Block connections without VPN”.</string>
+
+    <string name="perm_accessibility_title">2. Accessibility Content Guard</string>
+    <string name="perm_accessibility_desc">Blocks adult keywords, URLs, and anti-tamper access to protection settings (registered in Phase 3).</string>
+
+    <string name="perm_overlay_title">3. Display Over Other Apps</string>
+    <string name="perm_overlay_desc">Shows the calm full-screen recovery blocker and 10-minute cooldown lock when triggered.</string>
+
+    <string name="perm_admin_title">4. Device Administrator</string>
+    <string name="perm_admin_desc">Prevents accidental or impulsive uninstallation while Strict Mode is active (registered in Phase 3).</string>
+
+    <string name="perm_battery_title">5. Ignore Battery Optimizations</string>
+    <string name="perm_battery_desc">Ensures protection services remain active in the background and restart reliably after reboot.</string>
+
+    <string name="home_title">PureShield Dashboard</string>
+    <string name="home_phase1_badge">Phase 1 Foundation Ready</string>
+    <string name="home_phase1_desc">Room database, EncryptedSharedPreferences, Navigation, and the Onboarding Permissions Wizard are active. Phase 2 will add the Local VPN/DNS Filter, BootReceiver, and ForegroundService.</string>
+    <string name="home_permissions_summary">Permissions granted: %1$d / %2$d</string>
+    <string name="home_reopen_wizard">Open Permission Wizard</string>
+</resources>

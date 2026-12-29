@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">درع الحماية</string>
+    <string name="onboarding_title">إعداد الحماية</string>
+    <string name="onboarding_subtitle">أكمل هذه الخطوات الخمس لتفعيل الحظر على مستوى الجهاز ودعم التعافي. يعمل التطبيق 100% بدون إنترنت وبدون أي تتبع.</string>
+    <string name="onboarding_progress">تم إكمال %1$d من %2$d</string>
+    <string name="onboarding_continue">المتابعة إلى لوحة التحكم</string>
+    <string name="onboarding_skip_for_now">تخطي مؤقتًا</string>
+    <string name="onboarding_refresh">تحديث الحالة</string>
+    <string name="status_granted">مفعّل</string>
+    <string name="status_pending">مطلوب</string>
+    <string name="btn_grant">تفعيل</string>
+    <string name="btn_open_vpn_settings">فتح إعدادات VPN</string>
+
+    <string name="perm_vpn_title">1. شبكة VPN المحلية وفلتر DNS</string>
+    <string name="perm_vpn_desc">يفحص طلبات DNS محليًا (UDP 53) باستخدام DNS العائلي (1.1.1.3 / CleanBrowsing) وقائمة الحظر المحلية.</string>
+    <string name="perm_vpn_tip">بعد التفعيل، افتح إعدادات VPN في النظام وفعّل «VPN دائمًا» و«حظر الاتصالات بدون VPN».</string>
+
+    <string name="perm_accessibility_title">2. خدمة إمكانية الوصول</string>
+    <string name="perm_accessibility_desc">تحظر الكلمات والروابط الإباحية وتحمي إعدادات التطبيق من التلاعب (تُسجّل في المرحلة 3).</string>
+
+    <string name="perm_overlay_title">3. الظهور فوق التطبيقات الأخرى</string>
+    <string name="perm_overlay_desc">تعرض شاشة الحجب الهادئة للتعافي وقفل التهدئة لمدة 10 دقائق عند الطوارئ.</string>
+
+    <string name="perm_admin_title">4. مسؤول الجهاز</string>
+    <string name="perm_admin_desc">يمنع حذف التطبيق بشكل مباشر أو متسرع أثناء تفعيل الوضع الصارم (يُسجّل في المرحلة 3).</string>
+
+    <string name="perm_battery_title">5. استثناء من تحسين البطارية</string>
+    <string name="perm_battery_desc">يضمن استمرار خدمات الحماية في الخلفية وإعادة تشغيلها بثبات بعد إعادة تشغيل الهاتف.</string>
+
+    <string name="home_title">لوحة تحكم درع الحماية</string>
+    <string name="home_phase1_badge">المرحلة 1 جاهزة</string>
+    <string name="home_phase1_desc">تم تجهيز قاعدة بيانات Room، والتخزين المشفر EncryptedSharedPreferences، والتنقل، ومعالج الصلاحيات. ستضيف المرحلة 2 خدمة VPN المحلية، وفلتر DNS، وBootReceiver، والخدمة الأمامية.</string>
+    <string name="home_permissions_summary">الصلاحيات المفعّلة: %1$d / %2$d</string>
+    <string name="home_reopen_wizard">فتح معالج الصلاحيات</string>
+</resources>
