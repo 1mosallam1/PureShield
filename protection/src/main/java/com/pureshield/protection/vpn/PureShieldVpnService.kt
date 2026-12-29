@@ -116,7 +116,11 @@ class PureShieldVpnService : VpnService() {
         val db = DatabaseProvider.get(applicationContext)
 
         while (serviceScope.isActive && vpnInterface != null) {
-            val length = runCatching { input.read(buffer) }.getOrElse { break }
+            val length = try {
+                input.read(buffer)
+            } catch (_: Exception) {
+                break
+            }
             if (length <= 0) continue
 
             val query = DnsPacketCodec.parseIpv4UdpDns(buffer, length) ?: continue
