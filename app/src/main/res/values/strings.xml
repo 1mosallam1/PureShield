@@ -129,4 +129,7 @@
     <string name="settings_about_version">Version %1$s — 100% offline, zero telemetry.</string>
     <string name="custom_keywords_title">Custom Blocked Keywords</string>
     <string name="custom_keyword_hint">e.g. Arabic, English, or Franco word</string>
+    <string name="update_downloading">Downloading update… %1$d%%</string>
+    <string name="update_download_failed">Download failed. Please try again.</string>
+    <string name="update_allow_install">Please allow “Install unknown apps” for PureShield, then tap Download again.</string>
 </resources>

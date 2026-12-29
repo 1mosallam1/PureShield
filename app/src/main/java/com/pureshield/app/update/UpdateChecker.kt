@@ -7,11 +7,15 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import androidx.core.app.NotificationCompat
+import androidx.core.content.FileProvider
 import com.pureshield.app.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -156,5 +160,114 @@ object UpdateChecker {
             .build()
 
         runCatching { manager.notify(NOTIFICATION_ID_UPDATE, notification) }
+    }
+
+    /**
+     * Downloads the release APK into app cache/updates/ while reporting progress (0..100).
+     * Handles HTTP redirects from GitHub Releases to CDN asset storage.
+     */
+    suspend fun downloadApk(
+        context: Context,
+        info: ReleaseUpdateInfo,
+        onProgress: (Int) -> Unit
+    ): File? = withContext(Dispatchers.IO) {
+        val downloadUrl = info.apkDownloadUrl ?: return@withContext null
+        val updatesDir = File(context.cacheDir, "updates").apply { mkdirs() }
+        // Clean old downloaded APKs to save space
+        updatesDir.listFiles()?.forEach { runCatching { it.delete() } }
+
+        val targetFile = File(updatesDir, "PureShield-${info.tagName}.apk")
+        var currentUrl = downloadUrl
+        var connection: HttpURLConnection? = null
+
+        try {
+            // Follow up to 5 redirects manually (handles cross-protocol/host GitHub redirects)
+            for (i in 0 until 5) {
+                val conn = (URL(currentUrl).openConnection() as HttpURLConnection).apply {
+                    instanceFollowRedirects = true
+                    connectTimeout = 15000
+                    readTimeout = 30000
+                    setRequestProperty("User-Agent", "PureShield-Android")
+                }
+                val code = conn.responseCode
+                if (code in 300..399) {
+                    val location = conn.getHeaderField("Location") ?: return@withContext null
+                    conn.disconnect()
+                    currentUrl = location
+                    continue
+                }
+                if (code != HttpURLConnection.HTTP_OK) {
+                    conn.disconnect()
+                    return@withContext null
+                }
+                connection = conn
+                break
+            }
+
+            val conn = connection ?: return@withContext null
+            val totalBytes = conn.contentLengthLong
+            var downloadedBytes = 0L
+            var lastPercent = -1
+
+            conn.inputStream.use { input ->
+                FileOutputStream(targetFile).use { output ->
+                    val buffer = ByteArray(16 * 1024)
+                    while (true) {
+                        val read = input.read(buffer)
+                        if (read == -1) break
+                        output.write(buffer, 0, read)
+                        downloadedBytes += read
+                        if (totalBytes > 0L) {
+                            val percent = ((downloadedBytes * 100L) / totalBytes).toInt().coerceIn(0, 100)
+                            if (percent != lastPercent) {
+                                lastPercent = percent
+                                withContext(Dispatchers.Main) { onProgress(percent) }
+                            }
+                        }
+                    }
+                    output.flush()
+                }
+            }
+            withContext(Dispatchers.Main) { onProgress(100) }
+            targetFile
+        } catch (_: Exception) {
+            runCatching { targetFile.delete() }
+            null
+        } finally {
+            connection?.disconnect()
+        }
+    }
+
+    /**
+     * Launches the Android package installer for the downloaded APK.
+     * Returns true if the installer was launched, false if "Install unknown apps" permission is needed first.
+     */
+    fun installApk(context: Context, apkFile: File): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+            !context.packageManager.canRequestPackageInstalls()
+        ) {
+            val intent = Intent(
+                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                Uri.parse("package:${context.packageName}")
+            ).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            runCatching { context.startActivity(intent) }
+            return false
+        }
+
+        val uri = FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.fileprovider",
+            apkFile
+        )
+        val installIntent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(uri, "application/vnd.android.package-archive")
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        return runCatching {
+            context.startActivity(installIntent)
+            true
+        }.getOrDefault(false)
     }
 }

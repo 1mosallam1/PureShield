@@ -34,6 +34,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
@@ -44,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -112,6 +114,9 @@ fun DashboardScreen(
     var checkingUpdate by remember { mutableStateOf(false) }
     var updateInfo by remember { mutableStateOf<ReleaseUpdateInfo?>(null) }
     var updateUpToDate by remember { mutableStateOf(false) }
+    var downloadingUpdate by remember { mutableStateOf(false) }
+    var downloadProgress by remember { mutableIntStateOf(0) }
+    var updateErrorRes by remember { mutableStateOf<Int?>(null) }
 
     LaunchedEffect(Unit) {
         while (true) {
@@ -410,17 +415,52 @@ fun DashboardScreen(
                         style = MaterialTheme.typography.titleMedium,
                         color = ShieldPrimary
                     )
-                    OutlinedButton(
-                        onClick = {
-                            val url = info.apkDownloadUrl ?: info.htmlUrl
-                            runCatching {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                            }
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp)
-                    ) {
-                        Text(stringResource(R.string.update_download_btn))
+                    if (downloadingUpdate) {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            LinearProgressIndicator(
+                                progress = { downloadProgress / 100f },
+                                modifier = Modifier.fillMaxWidth(),
+                                color = ShieldPrimary
+                            )
+                            Text(
+                                text = stringResource(R.string.update_downloading, downloadProgress),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    } else {
+                        OutlinedButton(
+                            onClick = {
+                                downloadingUpdate = true
+                                downloadProgress = 0
+                                updateErrorRes = null
+                                scope.launch {
+                                    val file = UpdateChecker.downloadApk(context, info) { p ->
+                                        downloadProgress = p
+                                    }
+                                    downloadingUpdate = false
+                                    if (file == null) {
+                                        updateErrorRes = R.string.update_download_failed
+                                    } else {
+                                        val launched = UpdateChecker.installApk(context, file)
+                                        if (!launched) {
+                                            updateErrorRes = R.string.update_allow_install
+                                        }
+                                    }
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text(stringResource(R.string.update_download_btn))
+                        }
+                    }
+                    updateErrorRes?.let { resId ->
+                        Text(
+                            text = stringResource(resId),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = ShieldError
+                        )
                     }
                 }
 

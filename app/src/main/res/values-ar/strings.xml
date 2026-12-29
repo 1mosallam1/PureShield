@@ -129,4 +129,7 @@
     <string name="settings_about_version">الإصدار %1$s — يعمل 100% بدون إنترنت وبدون أي تتبع.</string>
     <string name="custom_keywords_title">كلمات محظورة مخصصة</string>
     <string name="custom_keyword_hint">مثال: كلمة عربي أو إنجليزي أو فرانكو</string>
+    <string name="update_downloading">جاري تحميل التحديث… %1$d%%</string>
+    <string name="update_download_failed">فشل تحميل التحديث، حاول مرة أخرى.</string>
+    <string name="update_allow_install">اسمح بتثبيت التطبيقات غير المعروفة لدرع الحماية ثم اضغط تحميل مرة أخرى.</string>
 </resources>
