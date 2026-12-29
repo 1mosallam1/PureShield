@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_description">يراقب المتصفحات والتطبيقات المحددة لحظر الروابط والكلمات الإباحية والتصفح المتخفي (اختياريًا) وحماية إعدادات درع الحماية من التلاعب.</string>
+    <string name="device_admin_label">حماية درع الحماية من الحذف</string>
+    <string name="device_admin_description">يمنع حذف التطبيق بشكل مباشر أو متسرع أثناء تفعيل الحماية.</string>
+</resources>

@@ -17,20 +17,31 @@
     <string name="perm_vpn_tip">بعد التفعيل، افتح إعدادات VPN في النظام وفعّل «VPN دائمًا» و«حظر الاتصالات بدون VPN».</string>
 
     <string name="perm_accessibility_title">2. خدمة إمكانية الوصول</string>
-    <string name="perm_accessibility_desc">تحظر الكلمات والروابط الإباحية وتحمي إعدادات التطبيق من التلاعب (تُسجّل في المرحلة 3).</string>
+    <string name="perm_accessibility_desc">تحظر الكلمات والروابط الإباحية والتصفح المتخفي (اختياريًا) وتحمي إعدادات التطبيق من التلاعب. ابحث عن «درع الحماية» ضمن الخدمات المثبتة/المنزّلة.</string>
 
     <string name="perm_overlay_title">3. الظهور فوق التطبيقات الأخرى</string>
     <string name="perm_overlay_desc">تعرض شاشة الحجب الهادئة للتعافي وقفل التهدئة لمدة 10 دقائق عند الطوارئ.</string>
 
     <string name="perm_admin_title">4. مسؤول الجهاز</string>
-    <string name="perm_admin_desc">يمنع حذف التطبيق بشكل مباشر أو متسرع أثناء تفعيل الوضع الصارم (يُسجّل في المرحلة 3).</string>
+    <string name="perm_admin_desc">يمنع حذف التطبيق بشكل مباشر أو متسرع أثناء تفعيل الحماية.</string>
 
     <string name="perm_battery_title">5. استثناء من تحسين البطارية</string>
     <string name="perm_battery_desc">يضمن استمرار خدمات الحماية في الخلفية وإعادة تشغيلها بثبات بعد إعادة تشغيل الهاتف.</string>
 
     <string name="home_title">لوحة تحكم درع الحماية</string>
-    <string name="home_phase1_badge">المرحلة 1 جاهزة</string>
-    <string name="home_phase1_desc">تم تجهيز قاعدة بيانات Room، والتخزين المشفر EncryptedSharedPreferences، والتنقل، ومعالج الصلاحيات. ستضيف المرحلة 2 خدمة VPN المحلية، وفلتر DNS، وBootReceiver، والخدمة الأمامية.</string>
+    <string name="home_phase1_badge">محرك الحماية (المراحل 1–3) جاهز</string>
+    <string name="home_layers_title">حالة طبقات الحماية الأربع</string>
+    <string name="layer_vpn_dns">1. فلتر DNS المحلي عبر VPN</string>
+    <string name="layer_accessibility">2. حارس إمكانية الوصول ومكافحة التلاعب</string>
+    <string name="layer_device_admin">3. مسؤول الجهاز ضد الحذف</string>
+    <string name="layer_watchdog">4. التشغيل التلقائي والمراقب الدوري</string>
+
+    <string name="toggle_vpn_title">فلتر DNS المحلي (VPN)</string>
+    <string name="toggle_vpn_subtitle">يحظر المواقع الإباحية محليًا عبر NXDOMAIN ويفعّل البحث الآمن.</string>
+    <string name="toggle_incognito_title">حظر التصفح المتخفي / الخاص</string>
+    <string name="toggle_incognito_subtitle">يغلق علامات التبويب الخاصة تلقائيًا عبر خدمة إمكانية الوصول.</string>
+
     <string name="home_permissions_summary">الصلاحيات المفعّلة: %1$d / %2$d</string>
     <string name="home_reopen_wizard">فتح معالج الصلاحيات</string>
+    <string name="home_restart_vpn">إعادة تشغيل فلتر VPN</string>
 </resources>

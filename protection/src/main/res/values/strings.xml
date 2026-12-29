@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_description">Monitors supported browsers and social apps to block adult URLs, keywords, Incognito windows (optional), and unauthorized tampering with PureShield settings.</string>
+    <string name="device_admin_label">PureShield Anti-Uninstall Protection</string>
+    <string name="device_admin_description">Prevents accidental or impulsive removal of PureShield while recovery protection is enabled.</string>
+</resources>

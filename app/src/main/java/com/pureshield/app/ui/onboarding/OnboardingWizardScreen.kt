@@ -84,7 +84,7 @@ fun OnboardingWizardScreen(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            viewModel.refreshPermissions()
+            viewModel.onVpnPermissionGranted()
         }
     }
 
