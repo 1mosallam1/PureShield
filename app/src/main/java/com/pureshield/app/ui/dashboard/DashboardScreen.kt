@@ -1,6 +1,8 @@
 package com.pureshield.app.ui.dashboard
 
 import android.content.ComponentName
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +24,7 @@ import androidx.compose.material.icons.rounded.Emergency
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.VpnLock
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.Button
@@ -42,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,16 +59,21 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.pureshield.app.BuildConfig
 import com.pureshield.app.PureShieldApp
 import com.pureshield.app.R
+import com.pureshield.app.ui.components.LongPressHelpTooltip
 import com.pureshield.app.ui.theme.ShieldError
 import com.pureshield.app.ui.theme.ShieldPrimary
 import com.pureshield.app.ui.theme.ShieldWarning
+import com.pureshield.app.update.ReleaseUpdateInfo
+import com.pureshield.app.update.UpdateChecker
 import com.pureshield.core.common.permission.PermissionStatusChecker
 import com.pureshield.protection.accessibility.PureShieldAccessibilityService
 import com.pureshield.protection.admin.PureShieldDeviceAdminReceiver
 import com.pureshield.protection.vpn.PureShieldVpnService
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
 fun DashboardScreen(
@@ -96,6 +105,10 @@ fun DashboardScreen(
     var blockIncognito by remember { mutableStateOf(app.securityPreferences.blockIncognitoMode) }
     var strictLocked by remember { mutableStateOf(app.securityPreferences.strictModeEnabled) }
     var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    val scope = rememberCoroutineScope()
+    var checkingUpdate by remember { mutableStateOf(false) }
+    var updateInfo by remember { mutableStateOf<ReleaseUpdateInfo?>(null) }
+    var updateUpToDate by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         while (true) {
@@ -325,12 +338,94 @@ fun DashboardScreen(
             }
         }
 
-        OutlinedButton(
-            onClick = onOpenOnboarding,
+        LongPressHelpTooltip(helpText = stringResource(R.string.help_open_wizard)) {
+            OutlinedButton(
+                onClick = onOpenOnboarding,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Text(text = stringResource(R.string.home_reopen_wizard))
+            }
+        }
+
+        // In-App GitHub Release Update Checker
+        Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp)
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
-            Text(text = stringResource(R.string.home_reopen_wizard))
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                LongPressHelpTooltip(helpText = stringResource(R.string.help_check_updates)) {
+                    Button(
+                        onClick = {
+                            checkingUpdate = true
+                            updateUpToDate = false
+                            scope.launch {
+                                val result = UpdateChecker.checkForUpdate()
+                                checkingUpdate = false
+                                updateInfo = result
+                                if (result != null) {
+                                    UpdateChecker.showUpdateNotification(context, result)
+                                } else {
+                                    updateUpToDate = true
+                                }
+                            }
+                        },
+                        enabled = !checkingUpdate,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = ShieldPrimary)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.SystemUpdate,
+                            contentDescription = null,
+                            modifier = Modifier.padding(end = 8.dp)
+                        )
+                        Text(
+                            text = stringResource(
+                                if (checkingUpdate) R.string.update_checking else R.string.btn_check_updates
+                            )
+                        )
+                    }
+                }
+
+                updateInfo?.let { info ->
+                    Text(
+                        text = stringResource(R.string.update_available_title, info.tagName),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = ShieldPrimary
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            val url = info.apkDownloadUrl ?: info.htmlUrl
+                            runCatching {
+                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text(stringResource(R.string.update_download_btn))
+                    }
+                }
+
+                if (updateUpToDate) {
+                    Text(
+                        text = stringResource(R.string.update_up_to_date, BuildConfig.VERSION_NAME),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                Text(
+                    text = stringResource(R.string.help_hint),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
     }
 }

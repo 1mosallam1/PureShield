@@ -1,6 +1,7 @@
 package com.pureshield.app
 
 import android.app.Application
+import com.pureshield.app.update.UpdateCheckWorker
 import com.pureshield.core.common.permission.PermissionStatusChecker
 import com.pureshield.core.database.DatabaseProvider
 import com.pureshield.core.database.PureShieldDatabase
@@ -23,6 +24,7 @@ class PureShieldApp : Application() {
         securityPreferences.ensureStreakInitialized()
 
         ProtectionWatchdogWorker.schedule(this)
+        UpdateCheckWorker.schedule(this)
 
         if ((securityPreferences.vpnEnabled || securityPreferences.strictModeEnabled) &&
             PermissionStatusChecker.isVpnPrepared(this)

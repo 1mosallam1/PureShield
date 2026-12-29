@@ -101,4 +101,16 @@
     <string name="journal_resisted_label">I resisted this urge</string>
     <string name="journal_save_btn">Save Entry</string>
     <string name="journal_empty">No journal entries yet.</string>
+
+    <!-- Updates & Long-Press Help -->
+    <string name="btn_check_updates">Check for Updates</string>
+    <string name="update_checking">Checking GitHub Releases…</string>
+    <string name="update_up_to_date">You are on the latest version (%1$s).</string>
+    <string name="update_available_title">New Update Available: %1$s</string>
+    <string name="update_download_btn">Download APK</string>
+    <string name="help_hint">Tip: Press and hold any button to see what it does.</string>
+    <string name="help_reset_streak">Resets your clean recovery counter back to 0 days, 0 hours, 0 minutes.</string>
+    <string name="help_panic_btn">Opens the emergency 4-7-8 breathing screen and optional 10-minute cooldown overlay.</string>
+    <string name="help_open_wizard">Opens the 5-step permission setup screen to enable VPN, Accessibility, Overlay, Admin, and Battery permissions.</string>
+    <string name="help_check_updates">Checks GitHub Releases for a newer APK version and notifies you when an update is ready.</string>
 </resources>

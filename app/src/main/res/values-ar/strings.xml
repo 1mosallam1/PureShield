@@ -101,4 +101,16 @@
     <string name="journal_resisted_label">تمكنت من مقاومة هذه الرغبة</string>
     <string name="journal_save_btn">حفظ السجل</string>
     <string name="journal_empty">لا توجد سجلات بعد.</string>
+
+    <!-- Updates & Long-Press Help -->
+    <string name="btn_check_updates">التحقق من وجود تحديث</string>
+    <string name="update_checking">جاري التحقق من GitHub Releases…</string>
+    <string name="update_up_to_date">أنت على أحدث إصدار (%1$s).</string>
+    <string name="update_available_title">يوجد تحديث جديد: %1$s</string>
+    <string name="update_download_btn">تحميل التحديث (APK)</string>
+    <string name="help_hint">تلميح: اضغط مطوّلًا على أي زر لمعرفة وظيفته.</string>
+    <string name="help_reset_streak">يعيد تصفير عداد التعافي إلى 0 يوم و0 ساعة و0 دقيقة.</string>
+    <string name="help_panic_btn">يفتح شاشة الطوارئ مع مؤقت تنفس 4-7-8 وقفل التهدئة لمدة 10 دقائق.</string>
+    <string name="help_open_wizard">يفتح معالج الصلاحيات الخمس لتفعيل VPN وإمكانية الوصول والظهور فوق التطبيقات ومسؤول الجهاز والبطارية.</string>
+    <string name="help_check_updates">يتحقق من GitHub Releases لوجود نسخة APK أحدث ويرسل لك إشعارًا عند توفر تحديث.</string>
 </resources>
