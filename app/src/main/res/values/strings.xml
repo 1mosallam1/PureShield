@@ -28,20 +28,77 @@
     <string name="perm_battery_title">5. Ignore Battery Optimizations</string>
     <string name="perm_battery_desc">Ensures protection services remain active in the background and restart reliably after reboot.</string>
 
-    <string name="home_title">PureShield Dashboard</string>
-    <string name="home_phase1_badge">Phases 1–3 Active Engine Ready</string>
+    <!-- Navigation -->
+    <string name="nav_dashboard">Home</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_strict">Strict Mode</string>
+    <string name="nav_journal">Journal</string>
+
+    <!-- Dashboard -->
+    <string name="home_title">PureShield</string>
+    <string name="streak_title">Clean Recovery Streak</string>
+    <string name="streak_days">Days</string>
+    <string name="streak_hours">Hours</string>
+    <string name="streak_minutes">Minutes</string>
+    <string name="streak_reset">Reset Streak</string>
+    <string name="panic_cta">Panic Button — I Need Help Now</string>
     <string name="home_layers_title">4-Layer Protection Status</string>
     <string name="layer_vpn_dns">1. Local VPN &amp; DNS Filter (1.1.1.3 / CleanBrowsing)</string>
     <string name="layer_accessibility">2. Accessibility Content &amp; Anti-Tamper Guard</string>
     <string name="layer_device_admin">3. Device Admin Anti-Uninstall</string>
     <string name="layer_watchdog">4. Boot Auto-Start &amp; Watchdog</string>
-
     <string name="toggle_vpn_title">Local DNS Filter VPN</string>
     <string name="toggle_vpn_subtitle">Blocks adult domains locally with NXDOMAIN and enforces SafeSearch.</string>
     <string name="toggle_incognito_title">Block Incognito / Private Mode</string>
     <string name="toggle_incognito_subtitle">Closes private browser tabs automatically via Accessibility Guard.</string>
-
     <string name="home_permissions_summary">Permissions granted: %1$d / %2$d</string>
     <string name="home_reopen_wizard">Open Permission Wizard</string>
     <string name="home_restart_vpn">Restart VPN Filter</string>
+
+    <!-- Panic Button -->
+    <string name="panic_title">Emergency Support</string>
+    <string name="panic_subtitle">Pause, breathe, and let the urge pass. You are stronger than this moment.</string>
+    <string name="panic_inhale">Inhale slowly</string>
+    <string name="panic_hold">Hold gently</string>
+    <string name="panic_exhale">Exhale completely</string>
+    <string name="panic_start_breathing">Start 4-7-8 Breathing</string>
+    <string name="panic_stop_breathing">Pause Timer</string>
+    <string name="panic_checklist_title">Quick Recovery Checklist</string>
+    <string name="panic_cooldown_btn">Start 10-Min Phone Cooldown</string>
+    <string name="panic_cooldown_active">Cooldown overlay triggered. Breathe and step away for 10 minutes.</string>
+
+    <!-- Strict Mode -->
+    <string name="strict_title">Strict Mode &amp; Lock</string>
+    <string name="strict_subtitle">Prevent impulsive changes to protection layers or blocklists.</string>
+    <string name="strict_status_on">Strict Mode is LOCKED</string>
+    <string name="strict_status_off">Strict Mode is OFF</string>
+    <string name="strict_mode_timer">Delay Timer (Cooldown)</string>
+    <string name="strict_mode_pin">6-Digit Partner PIN</string>
+    <string name="strict_enable_btn">Enable Strict Mode</string>
+    <string name="strict_request_unlock">Request Unlock</string>
+    <string name="strict_unlock_now">Confirm Unlock</string>
+    <string name="strict_pin_label">6-digit PIN</string>
+    <string name="strict_pin_error">Enter exactly 6 digits.</string>
+    <string name="strict_pin_wrong">Incorrect Partner PIN.</string>
+    <string name="strict_cooldown_remaining">Unlock available in: %1$s</string>
+    <string name="strict_locked_notice">Disable / blocklist removal is locked while Strict Mode is active.</string>
+    <string name="custom_domains_title">Custom Blocked Domains</string>
+    <string name="custom_domain_hint">e.g. example.com</string>
+    <string name="add_btn">Add</string>
+
+    <!-- App Blocker -->
+    <string name="apps_title">App Blocker &amp; Night Schedule</string>
+    <string name="apps_subtitle">Block distracting apps permanently or during night hours (11:00 PM – 6:00 AM).</string>
+    <string name="apps_perm_block">Always</string>
+    <string name="apps_night_block">Night (23:00–06:00)</string>
+
+    <!-- Urge Journal -->
+    <string name="journal_title">Urge Journal</string>
+    <string name="journal_subtitle">100% offline log to understand triggers and celebrate wins.</string>
+    <string name="journal_resisted_count">Urges resisted: %1$d</string>
+    <string name="journal_intensity">Intensity: %1$d / 5</string>
+    <string name="journal_note_hint">Optional private note (stored only on device)</string>
+    <string name="journal_resisted_label">I resisted this urge</string>
+    <string name="journal_save_btn">Save Entry</string>
+    <string name="journal_empty">No journal entries yet.</string>
 </resources>

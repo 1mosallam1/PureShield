@@ -28,20 +28,77 @@
     <string name="perm_battery_title">5. استثناء من تحسين البطارية</string>
     <string name="perm_battery_desc">يضمن استمرار خدمات الحماية في الخلفية وإعادة تشغيلها بثبات بعد إعادة تشغيل الهاتف.</string>
 
-    <string name="home_title">لوحة تحكم درع الحماية</string>
-    <string name="home_phase1_badge">محرك الحماية (المراحل 1–3) جاهز</string>
+    <!-- Navigation -->
+    <string name="nav_dashboard">الرئيسية</string>
+    <string name="nav_apps">التطبيقات</string>
+    <string name="nav_strict">الوضع الصارم</string>
+    <string name="nav_journal">اليوميات</string>
+
+    <!-- Dashboard -->
+    <string name="home_title">درع الحماية</string>
+    <string name="streak_title">سلسلة التعافي النظيفة</string>
+    <string name="streak_days">أيام</string>
+    <string name="streak_hours">ساعات</string>
+    <string name="streak_minutes">دقائق</string>
+    <string name="streak_reset">تصفير العداد</string>
+    <string name="panic_cta">زر الطوارئ — أحتاج للمساعدة الآن</string>
     <string name="home_layers_title">حالة طبقات الحماية الأربع</string>
     <string name="layer_vpn_dns">1. فلتر DNS المحلي عبر VPN</string>
     <string name="layer_accessibility">2. حارس إمكانية الوصول ومكافحة التلاعب</string>
     <string name="layer_device_admin">3. مسؤول الجهاز ضد الحذف</string>
     <string name="layer_watchdog">4. التشغيل التلقائي والمراقب الدوري</string>
-
     <string name="toggle_vpn_title">فلتر DNS المحلي (VPN)</string>
     <string name="toggle_vpn_subtitle">يحظر المواقع الإباحية محليًا عبر NXDOMAIN ويفعّل البحث الآمن.</string>
     <string name="toggle_incognito_title">حظر التصفح المتخفي / الخاص</string>
     <string name="toggle_incognito_subtitle">يغلق علامات التبويب الخاصة تلقائيًا عبر خدمة إمكانية الوصول.</string>
-
     <string name="home_permissions_summary">الصلاحيات المفعّلة: %1$d / %2$d</string>
     <string name="home_reopen_wizard">فتح معالج الصلاحيات</string>
     <string name="home_restart_vpn">إعادة تشغيل فلتر VPN</string>
+
+    <!-- Panic Button -->
+    <string name="panic_title">الدعم الفوري</string>
+    <string name="panic_subtitle">توقّف، تنفّس، واترك الرغبة تمر بسلام. أنت أقوى من هذه اللحظة.</string>
+    <string name="panic_inhale">شهيق هادئ</string>
+    <string name="panic_hold">احبس النفس برفق</string>
+    <string name="panic_exhale">زفير كامل</string>
+    <string name="panic_start_breathing">ابدأ تنفس 4-7-8</string>
+    <string name="panic_stop_breathing">إيقاف المؤقت</string>
+    <string name="panic_checklist_title">قائمة خطوات فورية</string>
+    <string name="panic_cooldown_btn">قفل تهدئة للهاتف لمدة 10 دقائق</string>
+    <string name="panic_cooldown_active">تم تفعيل شاشة التهدئة. تنفّس وابتعد عن الهاتف لمدة 10 دقائق.</string>
+
+    <!-- Strict Mode -->
+    <string name="strict_title">الوضع الصارم والقفل</string>
+    <string name="strict_subtitle">يمنع التعديلات المتسرعة على طبقات الحماية أو قوائم الحظر.</string>
+    <string name="strict_status_on">الوضع الصارم مُقفَل</string>
+    <string name="strict_status_off">الوضع الصارم متوقف</string>
+    <string name="strict_mode_timer">مؤقت تأخير (Cooldown)</string>
+    <string name="strict_mode_pin">رمز شريك من 6 أرقام</string>
+    <string name="strict_enable_btn">تفعيل الوضع الصارم</string>
+    <string name="strict_request_unlock">طلب فك القفل</string>
+    <string name="strict_unlock_now">تأكيد فك القفل</string>
+    <string name="strict_pin_label">رمز من 6 أرقام</string>
+    <string name="strict_pin_error">أدخل 6 أرقام بالضبط.</string>
+    <string name="strict_pin_wrong">رمز الشريك غير صحيح.</string>
+    <string name="strict_cooldown_remaining">فك القفل متاح بعد: %1$s</string>
+    <string name="strict_locked_notice">تعطيل الحماية أو حذف المواقع المحظورة مقفل أثناء الوضع الصارم.</string>
+    <string name="custom_domains_title">نطاقات محظورة مخصصة</string>
+    <string name="custom_domain_hint">مثال: example.com</string>
+    <string name="add_btn">إضافة</string>
+
+    <!-- App Blocker -->
+    <string name="apps_title">حظر التطبيقات والجدول الليلي</string>
+    <string name="apps_subtitle">احظر التطبيقات المشتتة بشكل دائم أو ليلاً (11:00 م – 6:00 ص).</string>
+    <string name="apps_perm_block">دائم</string>
+    <string name="apps_night_block">ليلي (23:00–06:00)</string>
+
+    <!-- Urge Journal -->
+    <string name="journal_title">سجل الرغبات</string>
+    <string name="journal_subtitle">سجل محلي 100% لفهم المحفزات والاحتفاء بالثبات.</string>
+    <string name="journal_resisted_count">الرغبات التي تم مقاومتها: %1$d</string>
+    <string name="journal_intensity">الشدة: %1$d / 5</string>
+    <string name="journal_note_hint">ملاحظة خاصة اختيارية (تحفظ على الجهاز فقط)</string>
+    <string name="journal_resisted_label">تمكنت من مقاومة هذه الرغبة</string>
+    <string name="journal_save_btn">حفظ السجل</string>
+    <string name="journal_empty">لا توجد سجلات بعد.</string>
 </resources>
