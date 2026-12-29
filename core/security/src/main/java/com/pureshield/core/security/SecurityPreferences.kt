@@ -56,6 +56,10 @@ class SecurityPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_VPN_ENABLED, false)
         set(value) = prefs.edit().putBoolean(KEY_VPN_ENABLED, value).apply()
 
+    var appLanguageTag: String
+        get() = prefs.getString(KEY_APP_LANGUAGE, "system") ?: "system"
+        set(value) = prefs.edit().putString(KEY_APP_LANGUAGE, value).apply()
+
     var streakStartTimestampMillis: Long
         get() = prefs.getLong(KEY_STREAK_START_TS, System.currentTimeMillis())
         set(value) = prefs.edit().putLong(KEY_STREAK_START_TS, value).apply()
@@ -104,6 +108,7 @@ class SecurityPreferences(context: Context) {
         private const val KEY_PARTNER_PIN_HASH = "partner_pin_hash"
         private const val KEY_BLOCK_INCOGNITO = "block_incognito"
         private const val KEY_VPN_ENABLED = "vpn_enabled"
+        private const val KEY_APP_LANGUAGE = "app_language"
         private const val KEY_STREAK_START_TS = "streak_start_ts"
     }
 }

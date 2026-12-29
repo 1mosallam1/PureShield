@@ -113,4 +113,20 @@
     <string name="help_panic_btn">Opens the emergency 4-7-8 breathing screen and optional 10-minute cooldown overlay.</string>
     <string name="help_open_wizard">Opens the 5-step permission setup screen to enable VPN, Accessibility, Overlay, Admin, and Battery permissions.</string>
     <string name="help_check_updates">Checks GitHub Releases for a newer APK version and notifies you when an update is ready.</string>
+
+    <!-- Settings & Language (v1.2.0) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language_title">App Language</string>
+    <string name="settings_language_desc">Switch between System Default, Arabic (RTL), and English.</string>
+    <string name="lang_system">System</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_en">English</string>
+    <string name="settings_help_dialog_title">What does this do?</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_protection_log_title">Recent Protection Log</string>
+    <string name="settings_protection_log_empty">No blocked events recorded yet.</string>
+    <string name="settings_about_title">About PureShield</string>
+    <string name="settings_about_version">Version %1$s — 100% offline, zero telemetry.</string>
+    <string name="custom_keywords_title">Custom Blocked Keywords</string>
+    <string name="custom_keyword_hint">e.g. Arabic, English, or Franco word</string>
 </resources>

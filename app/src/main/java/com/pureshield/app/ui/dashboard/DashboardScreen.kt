@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Emergency
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.VpnLock
@@ -32,6 +33,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
@@ -79,7 +81,8 @@ import kotlinx.coroutines.launch
 fun DashboardScreen(
     onOpenOnboarding: () -> Unit,
     onOpenPanic: () -> Unit,
-    onOpenStrictMode: () -> Unit
+    onOpenStrictMode: () -> Unit,
+    onOpenSettings: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as PureShieldApp
@@ -170,20 +173,29 @@ fun DashboardScreen(
                 )
             }
 
-            if (strictLocked) {
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(50))
-                        .background(ShieldPrimary.copy(alpha = 0.16f))
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Icon(Icons.Rounded.Lock, contentDescription = null, tint = ShieldPrimary, modifier = Modifier.size(14.dp))
-                    Text(
-                        text = stringResource(R.string.nav_strict),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = ShieldPrimary
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (strictLocked) {
+                    Row(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(ShieldPrimary.copy(alpha = 0.16f))
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(Icons.Rounded.Lock, contentDescription = null, tint = ShieldPrimary, modifier = Modifier.size(14.dp))
+                        Text(
+                            text = stringResource(R.string.nav_strict),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = ShieldPrimary
+                        )
+                    }
+                }
+                IconButton(onClick = onOpenSettings) {
+                    Icon(
+                        imageVector = Icons.Rounded.Settings,
+                        contentDescription = stringResource(R.string.settings_title),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }

@@ -113,4 +113,20 @@
     <string name="help_panic_btn">يفتح شاشة الطوارئ مع مؤقت تنفس 4-7-8 وقفل التهدئة لمدة 10 دقائق.</string>
     <string name="help_open_wizard">يفتح معالج الصلاحيات الخمس لتفعيل VPN وإمكانية الوصول والظهور فوق التطبيقات ومسؤول الجهاز والبطارية.</string>
     <string name="help_check_updates">يتحقق من GitHub Releases لوجود نسخة APK أحدث ويرسل لك إشعارًا عند توفر تحديث.</string>
+
+    <!-- Settings & Language (v1.2.0) -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language_title">لغة التطبيق</string>
+    <string name="settings_language_desc">التبديل بين لغة الجهاز، والعربية (RTL)، والإنجليزية.</string>
+    <string name="lang_system">تلقائي</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_en">English</string>
+    <string name="settings_help_dialog_title">إيه ده بيعمل إيه؟</string>
+    <string name="settings_ok">فهمت</string>
+    <string name="settings_protection_log_title">سجل الحماية الأخير</string>
+    <string name="settings_protection_log_empty">لا توجد محاولات محجوبة مسجّلة بعد.</string>
+    <string name="settings_about_title">عن درع الحماية</string>
+    <string name="settings_about_version">الإصدار %1$s — يعمل 100% بدون إنترنت وبدون أي تتبع.</string>
+    <string name="custom_keywords_title">كلمات محظورة مخصصة</string>
+    <string name="custom_keyword_hint">مثال: كلمة عربي أو إنجليزي أو فرانكو</string>
 </resources>

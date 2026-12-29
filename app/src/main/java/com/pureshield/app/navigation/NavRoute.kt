@@ -7,4 +7,5 @@ sealed class NavRoute(val route: String) {
     data object Strict : NavRoute("strict")
     data object Journal : NavRoute("journal")
     data object Panic : NavRoute("panic")
+    data object Settings : NavRoute("settings")
 }

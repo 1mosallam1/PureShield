@@ -28,6 +28,7 @@ import com.pureshield.app.ui.dashboard.DashboardScreen
 import com.pureshield.app.ui.journal.UrgeJournalScreen
 import com.pureshield.app.ui.onboarding.OnboardingWizardScreen
 import com.pureshield.app.ui.panic.PanicScreen
+import com.pureshield.app.ui.settings.SettingsScreen
 import com.pureshield.app.ui.strict.StrictModeScreen
 
 private data class BottomNavTab(
@@ -94,7 +95,8 @@ fun PureShieldNavHost(startDestination: String) {
                 DashboardScreen(
                     onOpenOnboarding = { navController.navigate(NavRoute.Onboarding.route) },
                     onOpenPanic = { navController.navigate(NavRoute.Panic.route) },
-                    onOpenStrictMode = { navController.navigate(NavRoute.Strict.route) }
+                    onOpenStrictMode = { navController.navigate(NavRoute.Strict.route) },
+                    onOpenSettings = { navController.navigate(NavRoute.Settings.route) }
                 )
             }
             composable(NavRoute.Apps.route) {
@@ -108,6 +110,9 @@ fun PureShieldNavHost(startDestination: String) {
             }
             composable(NavRoute.Panic.route) {
                 PanicScreen(onBack = { navController.popBackStack() })
+            }
+            composable(NavRoute.Settings.route) {
+                SettingsScreen(onBack = { navController.popBackStack() })
             }
         }
     }
