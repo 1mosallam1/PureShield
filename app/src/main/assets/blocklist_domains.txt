@@ -113,3 +113,15 @@ sexarabx.com
 sex4arab.xxx
 sexforsar.com
 sexelmasry.com
+
+# DNS-over-HTTPS (DoH) bypass endpoints
+dns.google
+dns.google.com
+cloudflare-dns.com
+mozilla.cloudflare-dns.com
+chrome.cloudflare-dns.com
+doh.opendns.com
+dns.quad9.net
+dns.adguard.com
+dns.nextdns.io
+

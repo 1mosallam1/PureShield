@@ -113,6 +113,14 @@ class PureShieldAccessibilityService : AccessibilityService() {
 
         collectAddressAndInputTexts(root, pkg, candidates, maxDepth = 6)
 
+        // For social apps (X/Twitter, Telegram, Reddit), also scan visible feed posts & usernames
+        if (SOCIAL_PACKAGES.contains(pkg)) {
+            val feedText = collectLimitedText(root, maxNodes = 90)
+            if (feedText.isNotBlank()) {
+                candidates.add(feedText)
+            }
+        }
+
         for (candidate in candidates) {
             val match = BlocklistManager.findBlockedMatch(candidate)
             if (match != null) {
@@ -120,7 +128,7 @@ class PureShieldAccessibilityService : AccessibilityService() {
                     layer = ProtectionLayer.ACCESSIBILITY_GUARD,
                     action = "BLOCKED_KEYWORD_OR_URL",
                     detail = "$pkg:$match",
-                    goHome = false
+                    goHome = SOCIAL_PACKAGES.contains(pkg)
                 )
                 return
             }
